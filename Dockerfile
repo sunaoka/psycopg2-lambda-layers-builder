@@ -1,17 +1,16 @@
-# syntax=docker/dockerfile:1.4
+# syntax=docker/dockerfile:1
+# check=error=true
 ARG PYTHON_VERSION
 ARG ARCHITECTURE
 
-FROM public.ecr.aws/lambda/python:${PYTHON_VERSION}-${ARCHITECTURE}
+FROM public.ecr.aws/lambda/python:${PYTHON_VERSION:-3.15}-${ARCHITECTURE:-arm64}
 
 ARG PSYCOPG2_VERSION
 
-ENV PIP_ROOT_USER_ACTION ignore
-ENV PYTHONPATH /python
+ENV PIP_ROOT_USER_ACTION=ignore
+ENV PYTHONPATH=/python
 
 WORKDIR /data
-
-COPY --link test.py ${LAMBDA_TASK_ROOT}
 
 RUN <<EOT sh -ex
       if type dnf >/dev/null 2>&1; then dnf update; dnf install -y zip unzip; \

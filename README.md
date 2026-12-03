@@ -4,10 +4,10 @@ AWS Lambda layer for psycopg2
 
 ## Build
 
-### For Python 3.12
+### For Python 3.15
 
 ```bash
-make PYTHON=3.12 ARCH=x86_64  # or ARCH=arm64
+make PYTHON=3.15 ARCH=arm64  # or ARCH=x86_64
 ```
 
 ## Creating a layer
@@ -16,9 +16,9 @@ make PYTHON=3.12 ARCH=x86_64  # or ARCH=arm64
 
 ```bash
 aws lambda publish-layer-version \
-    --layer-name psycopg2-2.9.9-python3.12-x86_64 \
-    --zip-file fileb://psycopg2-2.9.9-python3.12-x86_64.zip \
-    --compatible-runtimes python3.12
+    --layer-name psycopg2-2.9.13-python3.15-arm64 \
+    --zip-file fileb://psycopg2-2.9.13-python3.15-arm64.zip \
+    --compatible-runtimes python3.15
 ```
 
 ## Testing on AWS Lambda

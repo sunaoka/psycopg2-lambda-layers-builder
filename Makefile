@@ -1,8 +1,8 @@
-PYTHON ?= 3.12
-PSYCOPG2 ?= 2.9.9
+PYTHON ?= 3.15
+PSYCOPG2 ?= 2.9.13
 
 # x86_64 or arm64
-ARCH ?= x86_64
+ARCH ?= arm64
 
 NAME := psycopg2-$(PSYCOPG2)-python$(PYTHON)-$(ARCH)
 IMAGE := $(NAME)-builder:latest
@@ -28,7 +28,8 @@ build:
 	@echo 'aws lambda publish-layer-version \'
 	@echo '    --layer-name $(subst .,_,$(NAME)) \'
 	@echo '    --zip-file fileb://$(ZIP) \'
-	@echo '    --compatible-runtimes python$(PYTHON)'
+	@echo '    --compatible-runtimes python$(PYTHON) \'
+	@echo '    --compatible-architectures $(ARCH)'
 
 clean:
 	-$(RM) $(ZIP)
